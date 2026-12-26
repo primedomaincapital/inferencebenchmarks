@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="canonical" href="https://inferencebenchmarks.com/tools/inference-cost-calculator">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inference Cost Calculator — Monthly Token Bill | InferenceBenchmarks.com</title>
+<meta name="description" content="Estimate the monthly inference bill for a model: pick a published per-million-token price, enter requests and tokens per request. Output tokens decide the invoice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inference Cost Calculator — Monthly Token Bill">
+<meta property="og:description" content="Pick a model price, enter requests and tokens per request. The monthly bill, cost per request and cost per thousand requests update live.">
+<meta property="og:url" content="https://inferencebenchmarks.com/tools/inference-cost-calculator">
+<meta property="og:image" content="https://inferencebenchmarks.com/images/photo2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Inference Cost Calculator — Monthly Token Bill","description":"Estimate the monthly inference bill from a published per-million-token price, request volume and tokens per request.","author":{"@type":"Organization","name":"Prime Domain Capital"},"publisher":{"@type":"Organization","name":"Prime Domain Capital"},"datePublished":"2026-12-26","mainEntityOfPage":{"@type":"WebPage","@id":"https://inferencebenchmarks.com/tools/inference-cost-calculator"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Spectral:wght@300;400;500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b2a;--navy-2:#12283d;--paper:#f6f1e7;--cream:#ece4d0;--ink:#101820;--brass:#c9a45c;--line:rgba(201,164,92,.25);--dim:#a9b4c0}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--navy);color:var(--paper);font-family:'Spectral',serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px clamp(20px,4vw,52px);border-bottom:1px solid var(--line);font-family:'Archivo',sans-serif}
+.brand{font-size:15px;font-weight:700;letter-spacing:.24em;color:var(--brass);text-transform:uppercase;text-decoration:none}
+.price-tag{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}.price-tag b{color:var(--brass)}
+main{max-width:980px;margin:auto;padding:clamp(48px,8vw,96px) clamp(20px,4vw,52px) 80px}
+.eyebrow{font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-bottom:22px}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.08;overflow-wrap:break-word}h1 em{font-style:italic;color:var(--brass)}
+.lede{margin-top:24px;max-width:62ch;font-size:19px;color:var(--dim)}
+.card{background:var(--navy-2);border:1px solid var(--line);border-top:3px solid var(--brass);padding:clamp(22px,4vw,40px);margin-top:44px}
+label{display:block;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:20px 0 8px}
+input,select{width:100%;padding:14px;font-size:18px;border:1px solid var(--line);background:var(--navy);color:var(--paper);border-radius:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}@media(max-width:760px){.out{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);padding:20px}.box small{display:block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.box strong{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,3vw,32px);margin-top:8px;color:var(--paper);overflow-wrap:break-word}
+.note{color:var(--dim);line-height:1.65;font-size:15px;margin-top:22px}.note a{color:var(--brass)}
+.summary{font-size:18px;color:var(--paper);margin-top:28px}
+.foot{border-top:1px solid var(--line);padding:34px clamp(20px,4vw,52px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.foot a{color:var(--brass);text-decoration:none}
+</style></head><body>
+<nav class="top"><a class="brand" href="/">InferenceBenchmarks.com</a><span class="price-tag">For sale · <b>$17,888</b> Buy Now</span></nav>
+<main>
+<p class="eyebrow">Tools · Inference Economics</p>
+<h1>The leaderboard ranks models. <em>The invoice ranks workloads.</em></h1>
+<p class="lede">Published token prices in the current comparison run from $0.07 per million input tokens to $8 — and output tokens cost five times the input rate on most of the list. Pick a model, set the request volume and the tokens in each request, and the monthly bill follows.</p>
+<section class="card" aria-label="Inference cost calculator">
+<div class="grid">
+<div><label for="model">Model (published list price)</label><select id="model">
+<option value="8,40" data-name="Claude Fable 5.2">Claude Fable 5.2 — $8 / $40 per 1M tokens</option>
+<option value="8,40" data-name="GPT-6.3 Astra">GPT-6.3 Astra — $8 / $40 per 1M tokens</option>
+<option value="3,15" data-name="Gemini 4 Neon">Gemini 4 Neon — $3 / $15 per 1M tokens</option>
+<option value="4,20" data-name="Claude Opus 5.5">Claude Opus 5.5 — $4 / $20 per 1M tokens</option>
+<option value="2,10" data-name="Claude Sonnet 5.5" selected>Claude Sonnet 5.5 — $2 / $10 per 1M tokens</option>
+<option value="1.5,7.5" data-name="Gemini 4 Hydrogen">Gemini 4 Hydrogen — $1.50 / $7.50 per 1M tokens</option>
+<option value="0.07,0.35" data-name="Muse Ember 1.1">Muse Ember 1.1 — $0.07 / $0.35 per 1M tokens</option>
+</select></div>
+<div><label for="requests">Requests per month</label><input id="requests" type="number" min="0" step="1000" value="100000"></div>
+<div><label for="inputTokens">Input tokens per request</label><input id="inputTokens" type="number" min="0" step="100" value="2000"></div>
+<div><label for="outputTokens">Output tokens per request</label><input id="outputTokens" type="number" min="0" step="50" value="500"></div>
+</div>
+<div class="out">
+<div class="box"><small>Monthly bill</small><strong id="monthly">—</strong></div>
+<div class="box"><small>Cost per request</small><strong id="perRequest">—</strong></div>
+<div class="box"><small>Cost per 1,000 requests</small><strong id="perThousand">—</strong></div>
+</div>
+<p class="summary" id="summary"></p>
+<p class="note">Prices are the published per-million-token list prices (input / output) in this site's <a href="/market-data">market-data table</a>, last updated December 21, 2026: Claude Fable 5.2 and GPT-6.3 Astra at $8 / $40, Gemini 4 Neon at $3 / $15, Claude Opus 5.5 at $4 / $20, Claude Sonnet 5.5 at $2 / $10, Gemini 4 Hydrogen at $1.50 / $7.50, and Muse Ember 1.1 at $0.07 / $0.35. GPT-6.3 Astra is priced at $16 / $60 above 272,000 input tokens in a request; this calculator uses the standard tier. Caching, batch discounts, retries and reasoning tokens move a real invoice in both directions, and none of them is in the arithmetic above. For information only, not a price quote.</p>
+<p class="note">Cite this page: Prime Domain Capital, “Inference Cost Calculator,” InferenceBenchmarks.com. https://inferencebenchmarks.com/tools/inference-cost-calculator</p>
+</section></main>
+<footer class="foot"><span>© 2026 Prime Domain Capital. Private holder selling its own domain assets.</span><span><a href="/">InferenceBenchmarks.com</a> · <a href="/market-data">Market data</a> · <a href="mailto:info@primedomaincapital.com">Contact</a></span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=(n,d)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const sel=$('model'), parts=sel.value.split(','), inPrice=+parts[0], outPrice=+parts[1];
+  const name=sel.options[sel.selectedIndex].dataset.name;
+  const requests=Math.max(0,+$('requests').value||0);
+  const inTok=Math.max(0,+$('inputTokens').value||0);
+  const outTok=Math.max(0,+$('outputTokens').value||0);
+  const inputCost=requests*inTok/1e6*inPrice;
+  const outputCost=requests*outTok/1e6*outPrice;
+  const monthly=inputCost+outputCost;
+  const perRequest=requests>0?monthly/requests:0;
+  $('monthly').textContent=money(monthly,monthly<100?2:0);
+  $('perRequest').textContent=money(perRequest,perRequest<0.01?4:3);
+  $('perThousand').textContent=money(perRequest*1000,2);
+  $('summary').textContent='At '+requests.toLocaleString('en-US')+' requests a month, '+inTok.toLocaleString('en-US')+' input tokens and '+outTok.toLocaleString('en-US')+' output tokens each, '+name+' costs '+money(monthly,monthly<100?2:0)+' a month — '+money(inputCost,inputCost<100?2:0)+' for input and '+money(outputCost,outputCost<100?2:0)+' for output.';
+}
+['model','requests','inputTokens','outputTokens'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1407571ec8bc45c3a082c91096558135"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
