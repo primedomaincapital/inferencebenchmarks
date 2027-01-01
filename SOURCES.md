@@ -14,3 +14,4 @@ All media below is used under the Pexels License (free for commercial use, no at
 
 ## Insight Articles
 - insights/article{1,2,3}.html — original reporting written October 2026. Data points cited inline from their sources (Artificial Analysis, OpenAI, Anthropic, Google, DeepSeek, Epoch AI, CloudZero, AssemblyAI, University of Edinburgh MMLU-Redux study, Allen Institute for AI). No stock media in articles beyond the site photography credited above.
+- photo4.jpg — Pexels photo 40270780 (Pexels License), replaced Jan 1, 2027 quarterly photo audit.
